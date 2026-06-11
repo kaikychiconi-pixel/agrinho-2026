@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroDecisão Rápida</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: #f0f8f0;
+    margin:0;
+}
+
+header{
+    background:#2E7D32;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    margin-top:20px;
+    width:100%;
+    padding:12px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#388E3C;
+}
+
+#resultado{
+    margin-top:25px;
+    padding:20px;
+    border-radius:10px;
+    display:none;
+}
+
+.alerta{
+    background:#fff3cd;
+    border-left:6px solid #ffc107;
+}
+
+.bom{
+    background:#d4edda;
+    border-left:6px solid #28a745;
+}
+
+.critico{
+    background:#f8d7da;
+    border-left:6px solid #dc3545;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌱 AgroDecisão Rápida</h1>
+<p>Transformando dados em ações imediatas para o produtor rural</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Análise da Lavoura</h2>
+
+<label>Temperatura Atual (°C)</label>
+<input type="number" id="temp">
+
+<label>Umidade do Solo (%)</label>
+<input type="number" id="umidade">
+
+<label>Chance de Chuva (%)</label>
+<input type="number" id="chuva">
+
+<label>Cultura</label>
+<select id="cultura">
+<option>Soja</option>
+<option>Milho</option>
+<option>Trigo</option>
+<option>Feijão</option>
+</select>
+
+<button onclick="analisar()">Gerar Recomendação</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</div>
+
+<footer>
+Projeto Agrinho 2026 • Tecnologia para o Agro de Londrina
+</footer>
+
+<script>
+
+function analisar(){
+
+let temp = Number(document.getElementById("temp").value);
+let umidade = Number(document.getElementById("umidade").value);
+let chuva = Number(document.getElementById("chuva").value);
+let cultura = document.getElementById("cultura").value;
+
+let resultado = document.getElementById("resultado");
+
+let mensagem = "";
+let classe = "";
+
+if(umidade < 30 && chuva < 40){
+
+    mensagem = `
+    <h3>🚨 Ação Recomendada</h3>
+    <p><strong>Irrigar imediatamente.</strong></p>
+    <p>A umidade do solo está baixa e não há previsão significativa de chuva.</p>
+    <p>Risco de perda de produtividade da ${cultura}.</p>
+    `;
+
+    classe = "critico";
+}
+
+else if(chuva > 70){
+
+    mensagem = `
+    <h3>🌧️ Ação Recomendada</h3>
+    <p><strong>Adiar aplicação de defensivos.</strong></p>
+    <p>Há alta probabilidade de chuva nas próximas horas.</p>
+    <p>Evite desperdício de insumos.</p>
+    `;
+
+    classe = "alerta";
+}
+
+else if(temp > 32){
+
+    mensagem = `
+    <h3>☀️ Ação Recomendada</h3>
+    <p><strong>Monitorar estresse térmico.</strong></p>
+    <p>Temperatura elevada para a cultura de ${cultura}.</p>
+    <p>Verifique necessidade de irrigação complementar.</p>
+    `;
+
+    classe = "alerta";
+}
+
+else{
+
+    mensagem = `
+    <h3>✅ Situação Favorável</h3>
+    <p>Os indicadores analisados estão dentro da normalidade.</p>
+    <p>Continue o monitoramento da lavoura.</p>
+    `;
+
+    classe = "bom";
+}
+
+resultado.className = classe;
+resultado.style.display = "block";
+resultado.innerHTML = mensagem;
+
+}
+
+</script>
+
+</body>
+</html>
